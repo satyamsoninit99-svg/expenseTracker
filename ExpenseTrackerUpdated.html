@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        body{
+           background-color: azure;
+        }
+        #b,#c,#d{
+            font-size: 40px;
+            font-family:'Courier New', Courier, monospace;
+            margin:20px,auto
+        }
+        #a{
+             font-size: 40px;
+            font-family:'Courier New', Courier, monospace;
+            margin:20px,auto
+        }    
+        #name,#amount{
+            width:200px;
+            height:30px;
+        }
+        h1{
+            font-size: 60px;
+         
+        }
+        button{
+            width:60px;
+            height:30px;
+        }
+        #list{
+            font-size: 40px;
+        }
+    </style>
+</head>
+<body>
+    <h1>Household kharcha</h1>
+    <h2 id="a">Good Invest:0</h2>
+    <p id="b">Bad Invest:0</p>
+    <p id="c">Savings:0</p>
+    <p id="d">Total Kharcha:0</p>
+    <input type="text" id="name" placeholder="=Invested in">
+    <label><input type="number" placeholder="amount" id="amount"></label>
+    <button onclick="add()">ADD</button>
+    <ul id="list"></ul>
+    <script>
+       let data=[];
+     let fastfood=["maggie","pasta","burger","momos"]
+      let study=["books","pen","copy"]
+      let shopping=["shirt","pent","jeans"]
+        function add(){
+               let name=document.getElementById("name").value;
+        let amount=+document.getElementById("amount").value;
+  data.push({name,amount})
+ 
+        document.getElementById("name").value=""
+        document.getElementById("amount").value=""
+        show()
+      
+}
+function show(){
+   let list= document.getElementById("list")
+   list.innerHTML=""
+   let goodinvest=0,badinvest=0,totalkharcha=0,savings=0,Income=90000;
+   data.forEach(d=>{
+    let li=document.createElement("li")
+    li.innerText=d.name+":"+d.amount
+    totalkharcha+=d.amount
+    savings=Income-totalkharcha
+    list.appendChild(li)
+    if(fastfood.includes(d.name)){
+        badinvest+=d.amount
+    }
+     else if(study.includes(d.name)){
+        goodinvest+=d.amount
+    }
+    else if(shopping.includes(d.name)&&d.amount<5000){
+        goodinvest+=d.amount
+      
+    }
+    else {
+        badinvest+=d.amount
+    }
+    
+    if(totalkharcha==30000){
+        alert("You gotta be serious")
+    }
+    if(savings<=30000){
+        alert("Hey savings is less than 30000. ")
+    }
+   });
+   document.getElementById("a").innerText="Good Invest:"+goodinvest
+    document.getElementById("b").innerText="Bad Invest:"+badinvest
+     document.getElementById("c").innerText="Savings:"+savings
+      document.getElementById("d").innerText="Total Kharcha:"+totalkharcha
+}
+    </script>
+</body>
+</html>
